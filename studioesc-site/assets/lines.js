@@ -1,7 +1,7 @@
 /* 線の絵。同じ44本の線が、場面0〜4の形へ変わっていく。
    0:波 1:ノイズ 2:整った声 3:左右の耳もと 4:引き込まれる穴 */
 (() => {
-const N=44,M=132,TAU=Math.PI*2,still=matchMedia('(prefers-reduced-motion: reduce)');
+const small=innerWidth<700,N=small?30:44,M=small?84:132,TAU=Math.PI*2,still=matchMedia('(prefers-reduced-motion: reduce)');
 const cl=x=>x<0?0:x>1?1:x,ss=x=>(x=cl(x),x*x*(3-2*x));
 const R=new Float32Array(4096);for(let i=0;i<4096;i++)R[i]=Math.random()*2-1;
 const sh=[
@@ -22,7 +22,7 @@ constructor(cv,p=0){this.cv=cv;this.g=cv.getContext('2d');this.p=this.q=p;this.c
   this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);
   this.io=new IntersectionObserver(e=>{const s=this.see;this.see=e[e.length-1].isIntersecting;if(this.see&&!s){this.last=0;requestAnimationFrame(n=>this.tick(n))}});this.io.observe(cv);
   addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){const b=cv.getBoundingClientRect();this.px=(e.clientX-b.left)/b.width;this.py=Math.min(1,Math.max(0,(e.clientY-b.top)/b.height))}},{passive:true})}
-size(){const d=Math.min(devicePixelRatio||1,2),c=this.c;c.W=this.cv.clientWidth||1;c.H=this.cv.clientHeight||1;this.cv.width=c.W*d;this.cv.height=c.H*d;this.g.setTransform(d,0,0,d,0,0);if(!c.mx)c.mx=c.W*this.px;this.draw()}
+size(){const d=Math.min(devicePixelRatio||1,small?1.5:2),c=this.c;c.W=this.cv.clientWidth||1;c.H=this.cv.clientHeight||1;this.cv.width=c.W*d;this.cv.height=c.H*d;this.g.setTransform(d,0,0,d,0,0);if(!c.mx)c.mx=c.W*this.px;this.draw()}
 tick(n){if(!this.see)return;const dt=this.last?Math.min(50,n-this.last)/1000:0;this.last=n;const c=this.c,k=still.matches?1:1-Math.exp(-dt*7);
   if(!still.matches){this.t+=dt;c.mx+=(c.W*this.px-c.mx)*k*.6;c.my+=(1.35-this.py*.9-c.my)*k*.6}
   this.p+=(this.q-this.p)*k;this.draw();requestAnimationFrame(m=>this.tick(m))}

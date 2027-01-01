@@ -3,37 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>制作のご相談｜音声編集・SE演出｜StudioEsc</title>
-<meta name="description" content="ASMR、ボイス作品、ナレーションなどの音声編集、シナリオ、企画のご相談はこちらのフォームから。">
+<title>制作のご相談｜音声編集・音響演出・台本｜StudioESC</title>
+<meta name="description" content="ASMR、音声作品、ナレーションなどの音声編集、音響演出、シナリオ、企画のご相談はこちらのフォームから。方向性が決まっていない段階でもご相談いただけます。">
 <link rel="canonical" href="https://studio-esc.com/contact">
-<meta property="og:type" content="website"><meta property="og:site_name" content="StudioEsc"><meta property="og:title" content="制作のご相談｜音声編集・SE演出｜StudioEsc"><meta property="og:description" content="ASMR、ボイス作品、ナレーションなどの音声編集、シナリオ、企画のご相談はこちらのフォームから。"><meta property="og:url" content="https://studio-esc.com/contact"><meta property="og:image" content="https://studio-esc.com/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="StudioESC"><meta property="og:title" content="制作のご相談｜音声編集・音響演出・台本｜StudioESC"><meta property="og:description" content="ASMR、音声作品、ナレーションなどの音声編集、音響演出、シナリオ、企画のご相談はこちらのフォームから。方向性が決まっていない段階でもご相談いただけます。"><meta property="og:url" content="https://studio-esc.com/contact"><meta property="og:image" content="https://studio-esc.com/assets/og.png"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050505">
+<link rel="preload" href="/assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;800&family=Noto+Sans+JP:wght@400;700;800&display=swap">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/ga.js"></script>
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/ga.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://studio-esc.com/"},{"@type":"ListItem","position":2,"name":"ご相談","item":"https://studio-esc.com/contact"}]}]}</script>
 </head>
-<body>
-<header><a class="brand" href="/">StudioEsc</a><nav aria-label="メイン"><a href="/works">サンプル</a><a href="/service">編集内容</a><a href="/price">料金</a><a href="/se">効果音</a><a href="/contact" aria-current=page>相談する</a></nav></header>
-<main>
-<div class="top"><canvas data-state="4" aria-hidden="true"></canvas><h1>ご相談</h1><p>決まっているところまでで構いません。フォームからそのまま送れます。</p></div><section class="s"><form id="f" novalidate>
+<body class="nobar">
+<a class="skip" href="#main">本文へ移動</a>
+<header><a class="brand" href="/">StudioESC</a><nav aria-label="メイン"><a href="/service">音声編集</a><a href="/sound-design">音響演出</a><a href="/price">料金</a><a href="/flow">流れ</a><a href="/faq">FAQ</a><a href="/contact" aria-current="page">相談</a></nav></header>
+<main id="main">
+<div class="top"><canvas data-state="4" aria-hidden="true"></canvas><nav class="bc" aria-label="現在位置"><ol><li><a href="/">ホーム</a></li><li><span aria-current="page">ご相談</span></li></ol></nav><h1>ご相談</h1><p>決まっているところまでで構いません。必須は3つだけです。</p></div><section class="s"><form id="f" novalidate>
+<div class="f quote" id="quote" hidden><p>料金シミュレーターの結果を添えて送ります</p><p><b id="qt"></b></p><button type="button" id="qx">結果を外す</button></div>
 <label>お名前・会社名・サークル名<small>必須</small><input id="who" name="name" autocomplete="name" required></label>
 <label>返信先メールアドレス<small>必須</small><input id="re" name="email" type="email" autocomplete="email" required></label>
-<label>相談したいこと<select id="kind"><option>音声編集</option><option>シナリオ制作</option><option>企画・ディレクション</option><option>まとめて相談したい</option></select></label>
-<label>収録尺（分）<input id="fl" type="number" min="1" inputmode="numeric" placeholder="30"></label>
+<label class="f">ご相談の内容<small>必須</small><textarea id="memo" rows="6" required placeholder="作品の概要や、困っていることをお書きください"></textarea></label>
+<label>相談したいこと<select id="kind"><option>音声編集</option><option>シナリオ制作</option><option>企画・ディレクション</option><option>まとめて相談したい</option><option>まだ決まっていない</option></select></label>
+<label>収録尺<input id="fl" placeholder="30分、未定など"></label>
+<details class="f opt"><summary>決まっていれば教えてください（任意）</summary><div class="og">
 <label>希望納期<input id="due" placeholder="3月中旬ごろ"></label>
 <label>ご予算<input id="yosan" placeholder="未定でも構いません"></label>
 <label>台本・編集前データ<select id="mat"><option>未定</option><option>両方そろっている</option><option>台本のみある</option><option>編集前データのみある</option><option>これから用意する</option></select></label>
 <label>SEの入れ方<select id="sef"><option>相談して決めたい</option><option>追加の提案もほしい</option><option>台本の指定どおりにしたい</option><option>SEは不要</option></select></label>
-<label class="f">差分・納品形式<input id="fmt" placeholder="wavとmp3、SEあり・なし"></label>
-<label class="f">ご相談の内容<small>必須</small><textarea id="memo" rows="6" required></textarea></label>
+<label class="f">差分・納品形式<input id="fmt" placeholder="WAVとMP3、SEあり・なし"></label></div></details>
 <input class="pot" type="checkbox" id="pot" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="f"><p class="m">送信した内容の扱いは<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p><div class="acts" style="margin-top:20px"><button class="btn w" id="go">相談を送る</button></div><p id="said" role="status"></p></div></form></section>
-<section class="s two"><h2>フォーム以外のご連絡先</h2><div><div class="mail" hidden><a class="addr"></a></div><div class="rows z"><div><h3>Discord</h3><p>koodain17727</p></div><div><h3>X</h3><p><a href="https://x.com/nokonoko_lolu">@nokonoko_lolu</a></p></div></div></div></section>
+<div class="f"><p class="m">送信した内容の扱いは<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p><div class="acts" style="margin-top:20px"><button class="btn w" id="go">相談を送る</button></div><p id="said" role="status"></p></div></form></section><section class="s two"><h2>フォーム以外のご連絡先</h2><div><div class="mail" hidden><a class="addr"></a></div><div class="rows"><div><h3>Discord</h3><p>koodain17727</p></div><div><h3>X</h3><p><a href="https://x.com/nokonoko_lolu">@nokonoko_lolu</a></p></div></div></div></section><section class="s two "><h2>送信したあと</h2><div><p>内容を確認し、いただいたメールアドレスへ返信します。必要な作業と納期を伺ったうえで、お見積もりをお伝えします。</p><p><a href="/flow">制作の流れを見る</a></p></div></section>
+
 </main>
-<footer><span>© StudioEsc</span><a href="https://x.com/nokonoko_lolu">X</a><a href="/privacy">プライバシーポリシー</a></footer>
-<script src="assets/lines.js"></script>
-<script src="assets/contact.js"></script>
-<script src="assets/main.js"></script>
+<footer><div class="fm"><div><a class="brand" href="/">StudioESC</a><p>演出から考える、音声編集スタジオ</p></div><div><h2>サービス</h2><ul><li><a href="/service">音声編集</a></li><li><a href="/asmr">ASMR・同人音声</a></li><li><a href="/voice-drama">ボイスドラマ</a></li><li><a href="/narration">ナレーション・動画</a></li><li><a href="/sound-design">音響演出・SE</a></li><li><a href="/scenario">シナリオ・企画</a></li></ul></div><div><h2>ご依頼</h2><ul><li><a href="/price">料金シミュレーター</a></li><li><a href="/flow">制作の流れ</a></li><li><a href="/faq">よくある質問</a></li><li><a href="/contact">ご相談</a></li></ul></div><div><h2>StudioESC</h2><ul><li><a href="/about">スタジオについて</a></li><li><a href="/works">制作実績</a></li><li><a href="/column">コラム</a></li><li><a href="/se">効果音素材</a></li><li><a href="/privacy">プライバシーポリシー</a></li></ul></div><div><h2>連絡先</h2><ul><li><a href="/contact">相談フォーム</a></li><li>Discord：koodain17727</li><li><a href="https://x.com/nokonoko_lolu">X：@nokonoko_lolu</a></li></ul></div></div><small>© StudioESC</small></footer>
+<div class="dock"><a href="/price#simulator" data-cta="dock_sim">料金を計算</a><a href="/contact" data-cta="dock">相談する</a></div>
+<script src="/assets/lines.js" defer></script>
+<script src="/assets/contact.js" defer></script>
+<script src="/assets/main.js" defer></script>
 </body>
 </html>
