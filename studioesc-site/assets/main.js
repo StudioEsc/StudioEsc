@@ -21,9 +21,11 @@ const go=()=>{
     caps.forEach((e,i)=>{const a=i?cl((p-i+.2)/.25):1,b=i<4?1-cl((p-i-.5)/.18):1,o=a*b;e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden';e.firstElementChild.style.clipPath=a<1?`inset(-10% ${(1-a)*100}% -20% 0)`:'none'});
     dock.classList.toggle('show',scrollY>innerHeight*.9)}
   hd.classList.toggle('on',scrollY>(story?story.offsetHeight-80:30));
-  for(const d of daws){const r=d.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)d.style.setProperty('--p',still.matches?.55:cl((innerHeight*.9-r.top)/(innerHeight*.8)).toFixed(4))}
+  for(const d of daws){const r=d.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=still.matches?.55:cl((innerHeight*.9-r.top)/(innerHeight*.8)),s=d.querySelector('.scroll');d.style.setProperty('--p',p.toFixed(4));if(!d.held&&s.scrollWidth>s.clientWidth)s.scrollLeft=(s.scrollWidth-s.clientWidth)*p}}
 };
 let wait=0;addEventListener('scroll',()=>{if(!wait){wait=1;requestAnimationFrame(()=>{wait=0;go()})}},{passive:true});addEventListener('resize',go);go();
+/* 狭い画面では再生位置に合わせて図を送る。触ったあとは本人に任せる */
+for(const d of daws)for(const t of['pointerdown','wheel','keydown'])d.querySelector('.scroll').addEventListener(t,()=>d.held=1,{passive:true});
 for(const d of daws)for(const b of $$('button',d))b.addEventListener('click',()=>{d.dataset.mode=b.dataset.m;$$('button',d).forEach(x=>x.setAttribute('aria-pressed',x===b));once('daw_toggle')});
 
 /* 定位の図 */
@@ -33,7 +35,7 @@ if($('voice')){
   const paint=()=>{const W=f.clientWidth,H=f.clientHeight,d=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
     g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);const x=W/2+cx/100*W*.34,y=H*(.24+.38*cz/100),n=cz/100;g.strokeStyle='#fff';g.lineWidth=1.1;
     for(let i=0;i<16;i++){const r=((i/16)+t*.06)%1;g.globalAlpha=(1-r)*Math.min(1,r*8)*(.12+.55*n);g.beginPath();g.ellipse(x,y,20+r*W*(.12+.34*n),14+r*H*(.16+.5*n),0,0,7);g.stroke()}
-    const s=.42+1.15*n*n+.15*n;v.style.fontSize=`${Math.max(15,Math.min(W*.085,62)*s)}px`;v.style.opacity=.55+.45*n;const w=v.offsetWidth/2;v.style.transform=`translate(-50%,-50%) translate(${cl(x,w,W-w)-W/2}px,${y-H/2}px)`};
+    const s=.42+1.15*n*n+.15*n;v.style.fontSize=`${Math.max(15,Math.min(Math.min(W*.085,62)*s,(W-44)/7.6))}px`;v.style.opacity=.55+.45*n;const w=v.offsetWidth/2;v.style.transform=`translate(-50%,-50%) translate(${cl(x,w,W-w)-W/2}px,${y-H/2}px)`};
   const tick=n=>{if(!see){raf=0;return}const dt=last?Math.min(50,n-last)/1000:0;last=n;if(!still.matches)t+=dt;const k=still.matches?1:1-Math.exp(-dt*9);cx+=(px.value-cx)*k;cz+=(pz.value-cz)*k;paint();raf=requestAnimationFrame(tick)};
   const say=()=>{const x=+px.value,z=+pz.value;$('ptxt').textContent=`${Math.abs(x)<15?'正面':x<0?'左':'右'}の、${z>70?'すぐ近く':z>35?'少し離れた所':'遠く'}`;$('pmean').textContent=mean(x,z)};
   for(const i of[px,pz])i.addEventListener('input',()=>{say();once('pan_demo')});
